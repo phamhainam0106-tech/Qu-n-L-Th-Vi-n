@@ -23,4 +23,4 @@ bool xoaDocGia(HashNodeptr hastTable[SIZE],string cmnd);
 bool suaDocGia(HashNodeptr hashTable[SIZE],string cmnd);
 HashNodeptr timDocGia(HashNodeptr hastTable[SIZE]);
 void xuatDocGia(DocGia dg);
-
+bool ktluotmuon(HashNodeptr hashTable[SIZE], string cmnd);

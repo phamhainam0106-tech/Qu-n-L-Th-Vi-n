@@ -163,22 +163,25 @@ void hienMenuqlyDocGia(HashNodeptr hashTable[SIZE])
 }
 
 
-void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE],AVLNodeptr avlroot, int& n, DynamicArray& dsGiaoDich)
+void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr avlroot, int& n, DynamicArray& dsGiaoDich)
 {
     int chon;
     PhieuMuon pm;
+    vector<string> dsisbn;
     string isbn;
     string cmnd;
+    string maPhieu;
     do
     {
         system("cls");
 
         cout << "========== QUAN LY PHIEU MUON ==========\n";
-        cout << "1. Them phieu muon\n";
+        cout << "1. Muon sach\n";
         cout << "2. Xoa phieu muon\n";
         cout << "3. Tim kiem phieu muon\n";
         cout << "4. Xuat danh sach phieu muon\n";
         cout << "5. Xem lich su giao dich\n";
+        cout << "6. Tra Sach\n";
         cout << "0. Quay lai menu chinh\n";
         cout << "========================================\n";
         cout << "Vui long chon chuc nang: ";
@@ -188,58 +191,110 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE],AVLNodeptr a
         switch (chon)
         {
         case 1:
-            
-            do
+        {
+            dsisbn.clear();
+            HashNodeptr dg = NULL;
+
+            while (true)
             {
                 NhapCCCD(cmnd);
-                HashNodeptr p = timHNode(hashTable, cmnd);
-                if (p == NULL)
+                if (cmnd == "0") break;
+
+                dg = timHNode(hashTable, cmnd);
+                if (dg == NULL)
                 {
-                    cout << "\nDoc gia chua dang ki";
+                    cout << "\nDoc gia chua dang ki\n";
                     continue;
                 }
-                else
-                    break;
-            } while (true);
+                break;
+            }
+            if (cmnd == "0" || dg == NULL)
+                break;
 
-            
-            do
+            if (!ktluotmuon(hashTable, cmnd))
             {
-                cout << "\nNhap isbn :";
+                cout << "\nDoc gia da dat gioi han muon sach, can tra sach de muon tiep\n";
+                system("pause");
+                break;
+            }
+
+            while (true)
+            {
+                cout << "\nNhap isbn (nhap 0 de thoat): ";
                 cin >> isbn;
                 cin.ignore();
+
+                if (isbn == "0")
+                    break;
+
+                if (!ktluotmuon(hashTable, cmnd))
+                {
+                    cout << "\nDa het luot muon sach";
+                    break;
+                }
+
                 AVLNodeptr avl = timAVLNode(avlroot, isbn);
                 if (avl == NULL)
                 {
-                    cout << "\nSach Khong Ton Tai ";
+                    cout << "\nSach khong ton tai";
                     continue;
                 }
-                else
+                if (avl->data.soLuongCon <= 0)
                 {
-
-                    break;
+                    cout << "\nSach da het";
+                    continue;
                 }
-            } while (true);
+                if (find(dsisbn.begin(), dsisbn.end(), isbn) != dsisbn.end())
+                {
+                    cout << "\nBan da chon sach nay roi";
+                    continue;
+                }
 
-            Nhapphieumuon(pm, isbn, cmnd, n);
-            themPhieuMuon(root, pm);
-            dsGiaoDich.themGiaoDich(pm);
+                avl->data.soLuongCon--;
+                dg->data.dangMuon++;
+                dg->data.tongLuotMuon++;
+                dsisbn.push_back(isbn);
+            }
+
+            if (dsisbn.empty())
+            {
+                cout << "\nChua chon sach nao, khong tao phieu\n";
+                system("pause");
+                break;
+            }
+
+            Nhapphieumuon(pm, dsisbn, cmnd, n);
+            if (themPhieuMuon(root, pm))
+            {
+                dsGiaoDich.themGiaoDich(pm);
+            }
+            else
+            {
+
+                for (const string& i : dsisbn)
+                {
+                    AVLNodeptr avl = timAVLNode(avlroot, i);
+                    if (avl != NULL)
+                        avl->data.soLuongCon++;
+                    dg->data.dangMuon--;
+                    dg->data.tongLuotMuon--;
+                }
+            }
             system("pause");
-
-
             break;
+        }
         case 2:
             cout << "\nNhap ma phieu muon ";
             cin >> pm.maPhieu;
 
             xoaPhieumuon(root, pm.maPhieu);
             system("pause");
-        
+
             break;
         case 3:
             cout << "\nNhap ma phieu muon muon tim ";
             cin >> pm.maPhieu;
-            
+
             if (timPhieuMuon(root, pm.maPhieu) != NULL)
             {
                 cout << "\nTim thay phieu muon ";
@@ -256,12 +311,74 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE],AVLNodeptr a
             xuatdspm(root);
             system("pause");
         }
-            break;
+        break;
         case 5:
             dsGiaoDich.hienThiGiaoDich();
             system("pause");
             break;
+        case 6:
+        {
+            cout << "Nhap ma phieu muon: ";
+            cin >> maPhieu;
+
+            LinkNodeptr node = timPhieuMuon(root, maPhieu);
+            if (node == nullptr) {
+                cout << "Khong tim thay phieu muon.\n";
+                break;
+            }
+
+            PhieuMuon& pm = node->data;
+            if (pm.daTra) {
+                cout << "Phieu nay da duoc tra roi.\n";
+                break;
+            }
+
+            HashNodeptr dg = timHNode(hashTable, pm.cmnd);
+            if (dg == nullptr) {
+                cout << "Khong tim thay doc gia.\n";
+                break;
+            }
+
+            int soCuon = (int)pm.dsisbn.size();
+            if (dg->data.dangMuon < soCuon) {
+                cout << "Du lieu doc gia bi loi.\n";
+                break;
+            }
+
+
+            bool hopLe = true;
+            for (const string& isbn : pm.dsisbn) {
+                AVLNodeptr s = timAVLNode(avlroot, isbn);
+                if (s == nullptr || s->data.soLuongCon >= s->data.soLuong) {
+                    hopLe = false;
+                    break;
+                }
+            }
+            if (!hopLe) {
+                cout << "Du lieu sach bi loi.\n";
+                break;
+            }
+
+            // Cập nhật
+            for (const string& isbn : pm.dsisbn)
+                congsoluongcon(avlroot, isbn);
+            dg->data.dangMuon -= soCuon;
+            pm.daTra = true;
+            pm.ngayTra = time(nullptr);
+
+            if (pm.ngayTra > pm.ngayHenTra) {
+                int soNgayTre = (int)((pm.ngayTra - pm.ngayHenTra) / (60 * 60 * 24));
+                pm.tienPhat = soNgayTre * PHAT * soCuon;
+                cout << "Tra tre " << soNgayTre << " ngay, tien phat: " << pm.tienPhat << " VND\n";
+            }
+            else {
+                pm.tienPhat = 0;
+            }
+            cout << "Tra sach thanh cong!\n";
+            break;
+        }
         case 0:
+        case0:
             break;
         default:
             cout << "Lua chon khong hop le!\n";

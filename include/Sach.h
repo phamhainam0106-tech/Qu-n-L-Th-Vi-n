@@ -24,3 +24,6 @@ bool suaSach(AVLNodeptr& root, Sach s);
 AVLNodeptr timSach(AVLNodeptr root, string mas);
 void xuatSach(Sach s);
 void nhapISBN(Sach& s);
+bool ktCon(AVLNodeptr root ,string s);
+bool trusoluongcon(AVLNodeptr& root, string s);
+bool congsoluongcon(AVLNodeptr& root, string isbn);

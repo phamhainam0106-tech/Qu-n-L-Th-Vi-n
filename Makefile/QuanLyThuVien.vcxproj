@@ -22,6 +22,8 @@
     <ClInclude Include="..\include\AVLNode.h" />
     <ClInclude Include="..\include\BSTNode.h" />
     <ClInclude Include="..\include\DocGia.h" />
+    <ClInclude Include="..\include\DynamicArray.h" />
+    <ClInclude Include="..\include\FileIO.h" />
     <ClInclude Include="..\include\HashTable.h" />
     <ClInclude Include="..\include\Linklist.h" />
     <ClInclude Include="..\include\Menu.h" />
@@ -32,6 +34,8 @@
     <ClCompile Include="..\src\AVLNode.cpp" />
     <ClCompile Include="..\src\BSTNode.cpp" />
     <ClCompile Include="..\src\DocGia.cpp" />
+    <ClCompile Include="..\src\DynamicArray.cpp" />
+    <ClCompile Include="..\src\FileIO.cpp" />
     <ClCompile Include="..\src\HashTable.cpp" />
     <ClCompile Include="..\src\Linklist.cpp" />
     <ClCompile Include="..\src\main.cpp" />

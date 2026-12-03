@@ -59,7 +59,7 @@ bool themSach(AVLNodeptr& root, Sach s)
 	{
 		root=themAVLNode(root, s);
 		return true;
-	}
+	}     
 	return false;
 }
 bool xoaSach(AVLNodeptr& root, Sach s)
@@ -114,3 +114,32 @@ void xuatSach(Sach s)
 }
 
 
+bool ktCon(AVLNodeptr root, string s)
+{
+	AVLNodeptr p = timAVLNode(root, s);
+	if (p->data.soLuongCon > 0 && p!=NULL)
+		return true;
+	else
+		return false;
+}
+bool trusoluongcon(AVLNodeptr& root, string s)
+{
+	if (ktCon(root, s))
+	{
+		AVLNodeptr p = timAVLNode(root, s);
+		if (p != NULL)
+		{
+			p->data.soLuongCon - 1;
+			return true;
+		}
+	}
+	return false;
+}
+bool congsoluongcon(AVLNodeptr& root, string isbn) 
+{
+	AVLNodeptr p = timAVLNode(root, isbn);
+	if (p == nullptr) return false;
+	if (p->data.soLuongCon >= p->data.soLuong) return false;
+	p->data.soLuongCon++;
+	return true;
+}

@@ -53,9 +53,18 @@ void main()
             quanLyPhieuMuon(LinkNoderoot, hashTable, AVLroot, pso, dsGiaoDich);
             break;
         case 0:
-            ghiFileSach("data/Sach.txt", AVLroot);
-            ghiFileDocGia("data/DocGia.txt", hashTable);
+            if (!ghiFileSach("data/Sach.txt", AVLroot))
+                cout << "Ghi file sach that bai!\n";
+            else
+                cout << "Ghi file sach OK\n";
+
+            if (!ghiFileDocGia("data/DocGia.txt", hashTable))
+                cout << "Ghi file doc gia that bai!\n";
+            else
+                cout << "Ghi file doc gia OK\n";
+
             cout << "Cam On!\n";
+            system("pause");
             break;
         default:
             cout << "Lua chon khong hop le! Vui long chon lai.\n";

@@ -6,7 +6,7 @@
 #include "../include/DynamicArray.h"
 
 
-
+const double PHAT = 5000;
 void hienMenuqlySach(AVLNodeptr& root);
 void hienMenuqlyDocGia(HashNodeptr hashTable[SIZE]);
 void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr avlroot,int& n, DynamicArray& dsGiaoDich);

@@ -35,7 +35,7 @@ void DynamicArray::themGiaoDich(PhieuMuon pm)
 
 void DynamicArray::hienThiGiaoDich()
 {
-    if (size == 0) 
+    if (size == 0)
     {
         cout << "Chua co giao dich nao!\n";
         return;
@@ -44,7 +44,15 @@ void DynamicArray::hienThiGiaoDich()
     for (int i = 0; i < size; i++) {
         cout << "\nMa phieu: " << data[i].maPhieu;
         cout << "\nCMND: " << data[i].cmnd;
-        cout << "\nISBN: " << data[i].ISBN;
+
+        cout << "\nISBN: ";
+        for (size_t k = 0; k < data[i].dsisbn.size(); k++)
+        {
+            cout << data[i].dsisbn[k];
+            if (k + 1 < data[i].dsisbn.size())
+                cout << ", ";
+        }
+
         cout << "\nTrang thai: "
             << (data[i].daTra ? "Da Tra Sach" : "Chua Tra Sach");
         cout << "\nTien Phat: " << data[i].tienPhat;
