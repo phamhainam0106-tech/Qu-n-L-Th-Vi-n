@@ -3,19 +3,24 @@
 #include"../include/HashTable.h"
 #include"../include/Menu.h"
 #include "../include/FileIO.h"
+#include "../include/Graph.h"
+
 void main()
 {
 	AVLNodeptr AVLroot = NULL;
 	BSTNodeptr BSTroot = NULL;
     LinkNodeptr LinkNoderoot = NULL;
 	HashNodeptr hashTable[SIZE] = { NULL };
-    docFileSach("data/Sach.txt", AVLroot);
-    docFileDocGia("data/DocGia.txt", hashTable);
-
+    
     if (docFileSach("data/Sach.txt", AVLroot))
         cout << "Doc file sach thanh cong!\n";
     else
         cout << "Doc file sach that bai!\n";
+
+    Graph g;
+    taoGraph(AVLroot, g);
+    /*cout << "\nSo luong sach trong Graph: " << g.SoLuong << endl;*/
+    
 
     if (docFileDocGia("data/DocGia.txt", hashTable))
         cout << "Doc file doc gia thanh cong!\n";
@@ -44,7 +49,7 @@ void main()
         switch (chon)
         {
         case 1:
-            hienMenuqlySach(AVLroot);
+            hienMenuqlySach(AVLroot,g);
             break;
         case 2:
             hienMenuqlyDocGia(hashTable);

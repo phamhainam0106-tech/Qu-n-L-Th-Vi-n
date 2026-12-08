@@ -5,8 +5,9 @@
 #include"../include/HashTable.h"
 #include"../include/Linklist.h"
 #include "../include/DynamicArray.h"
+#include "Graph.h"
 
-void hienMenuqlySach(AVLNodeptr& root)
+void hienMenuqlySach(AVLNodeptr& root,Graph &g)
 {
     
     Sach s;
@@ -22,6 +23,7 @@ void hienMenuqlySach(AVLNodeptr& root)
         cout << "4. Tim kiem sach\n";
         cout << "5. Duyet thu vien\n";
         cout << "6. In danh muc sach\n";
+        cout << "7. Goi y sach cung the loai\n";
         cout << "0. Quay lai menu chinh\n";
         cout << "==================================\n";
         cout << "Vui long chon chuc nang: ";
@@ -67,6 +69,9 @@ void hienMenuqlySach(AVLNodeptr& root)
             break;
         case 6:
             inDanhMuc(root);
+            break;
+        case 7:
+            GoiYSach(g);
             break;
         case 0:
             cout << "Dang quay lai menu chinh...\n";
@@ -385,4 +390,45 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr 
             system("pause");
         }
     } while (chon != 0);
+
+}
+void GoiYSach(Graph& g)
+{
+    string ISBN;
+    int chon;
+
+    cout << "\n========== GOI Y SACH ==========\n";
+    cout << "Nhap ma ISBN cua sach: ";
+    cin >> ISBN;
+
+    int viTri = timSach(g, ISBN);
+
+    if (viTri == -1)
+    {
+        cout << "\nKhong tim thay sach!\n";
+        return;
+    }
+
+    cout << "\nSach ban da chon: " << g.dsSach[viTri].tenSach;
+    cout << "\nThe loai: " << g.dsSach[viTri].theLoai;
+
+    cout << "\n\n1. Goi y bang BFS";
+    cout << "\n2. Goi y bang DFS";
+    cout << "\nChon cach goi y: ";
+    cin >> chon;
+
+    switch (chon)
+    {
+    case 1:
+        BFS(g, ISBN);
+        break;
+
+    case 2:
+        DFS(g, ISBN);
+        break;
+
+    default:
+        cout << "\nLua chon khong hop le!\n";
+        break;
+    }
 }
