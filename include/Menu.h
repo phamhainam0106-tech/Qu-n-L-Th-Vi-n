@@ -11,3 +11,4 @@ void hienMenuqlySach(AVLNodeptr& root,Graph &g);
 void hienMenuqlyDocGia(HashNodeptr hashTable[SIZE]);
 void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr avlroot,int& n, DynamicArray& dsGiaoDich);
 void GoiYSach(Graph& g);
+void hienMenuThongKe(DynamicArray& dsGiaoDich,HashNodeptr hashTable[SIZE]);
