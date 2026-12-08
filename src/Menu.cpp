@@ -6,6 +6,8 @@
 #include"../include/Linklist.h"
 #include "../include/DynamicArray.h"
 #include "Graph.h"
+#include "../include/ThongKe.h"
+
 
 void hienMenuqlySach(AVLNodeptr& root,Graph &g)
 {
@@ -431,4 +433,37 @@ void GoiYSach(Graph& g)
         cout << "\nLua chon khong hop le!\n";
         break;
     }
+}
+void hienMenuThongKe(DynamicArray& dsGiaoDich,
+    HashNodeptr hashTable[SIZE])
+{
+    int chon;
+
+    do
+    {
+        system("cls");
+
+        cout << "\n===== THONG KE THU VIEN =====\n";
+        cout << "1. Top 10 sach\n";
+        cout << "2. Top 10 doc gia\n";
+        cout << "0. Quay lai\n";
+        cout << "Chon: ";
+        cin >> chon;
+
+        switch (chon)
+        {
+        case 1:
+            top10Sach(dsGiaoDich);
+            system("pause");
+            break;
+
+        case 2:
+            top10DocGia(hashTable);
+            system("pause");
+            break;
+
+        case 0:
+            break;
+        }
+    } while (chon != 0);
 }

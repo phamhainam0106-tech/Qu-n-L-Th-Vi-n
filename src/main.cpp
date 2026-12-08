@@ -4,6 +4,7 @@
 #include"../include/Menu.h"
 #include "../include/FileIO.h"
 #include "../include/Graph.h"
+#include "../include/ThongKe.h"
 
 void main()
 {
@@ -19,7 +20,6 @@ void main()
 
     Graph g;
     taoGraph(AVLroot, g);
-    /*cout << "\nSo luong sach trong Graph: " << g.SoLuong << endl;*/
     
 
     if (docFileDocGia("data/DocGia.txt", hashTable))
@@ -40,6 +40,7 @@ void main()
         cout << "1. Quan ly sach\n";
         cout << "2. Quan ly doc gia\n";
         cout << "3. Quan ly phieu muon\n";
+        cout << "4. Thong ke thu vien\n";
         cout << "0. Thoat chuong trinh\n";
         cout << "======================================\n";
         cout << "Vui long chon chuc nang: ";
@@ -56,6 +57,9 @@ void main()
             break;
         case 3:
             quanLyPhieuMuon(LinkNoderoot, hashTable, AVLroot, pso, dsGiaoDich);
+            break;
+        case 4:
+            hienMenuThongKe(dsGiaoDich, hashTable);
             break;
         case 0:
             if (!ghiFileSach("data/Sach.txt", AVLroot))
