@@ -13,5 +13,7 @@ class DynamicArray {
     void themGiaoDich(PhieuMuon pm);
     void hienThiGiaoDich();
     int getSize();
+    PhieuMuon& getGiaoDich(int index);
     ~DynamicArray();
+
 };

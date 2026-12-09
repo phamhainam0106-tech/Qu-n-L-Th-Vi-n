@@ -5,9 +5,10 @@
 #include"../include/HashTable.h"
 #include"../include/Linklist.h"
 #include "../include/DynamicArray.h"
-#include"../include/TrieNode.h"
-void hienMenuqlySach(AVLNodeptr& root,TrieNodeptr& trieRoot)
-{
+#include "../include/Menu.h"
+#include "../include/ThongKe.h"
+
+void hienMenuqlySach(AVLNodeptr& root, TrieNodeptr& trieRoot, Graph& g) {
     vector<string> dsSach;
     Sach s;
     int chon;
@@ -22,7 +23,8 @@ void hienMenuqlySach(AVLNodeptr& root,TrieNodeptr& trieRoot)
         cout << "4. Tim kiem sach\n";
         cout << "5. Duyet thu vien\n";
         cout << "6. In danh muc sach\n";
-        cout << "7. Goi Y ten sach theo tien to\n";
+        cout << "7. Goi y ten sach theo tien to\n";
+        cout << "8. Goi y sach cung the loai\n";
         cout << "0. Quay lai menu chinh\n";
         cout << "==================================\n";
         cout << "Vui long chon chuc nang: ";
@@ -72,13 +74,25 @@ void hienMenuqlySach(AVLNodeptr& root,TrieNodeptr& trieRoot)
             inDanhMuc(root);
             break;
         case 7:
-            cout << "Nhap sach muon tim ";
-            cin >> s.tenSach;
+        {
+            cout << "Nhap tien to ten sach muon tim: ";
+            getline(cin, s.tenSach);
+
             dsSach = dsGoiY(trieRoot, s.tenSach);
-            for (int i = 0; i < dsSach.size(); i++)
+
+            if (dsSach.empty())
+                cout << "Khong tim thay sach phu hop!\n";
+            else
             {
-                cout << dsSach[i] << endl;
+                for (int i = 0; i < dsSach.size(); i++)
+                    cout << dsSach[i] << endl;
             }
+            break;
+        }
+
+        case 8:
+            GoiYSach(g);
+            break;
         case 0:
             cout << "Dang quay lai menu chinh...\n";
             break;
@@ -389,11 +403,84 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr 
             break;
         }
         case 0:
-        case0:
             break;
         default:
             cout << "Lua chon khong hop le!\n";
             system("pause");
+        }
+    } while (chon != 0);
+
+}
+void GoiYSach(Graph& g)
+{
+    string ISBN;
+    int chon;
+
+    cout << "\n========== GOI Y SACH ==========\n";
+    cout << "Nhap ma ISBN cua sach: ";
+    cin >> ISBN;
+
+    int viTri = timSach(g, ISBN);
+
+    if (viTri == -1)
+    {
+        cout << "\nKhong tim thay sach!\n";
+        return;
+    }
+
+    cout << "\nSach ban da chon: " << g.dsSach[viTri].tenSach;
+    cout << "\nThe loai: " << g.dsSach[viTri].theLoai;
+
+    cout << "\n\n1. Goi y bang BFS";
+    cout << "\n2. Goi y bang DFS";
+    cout << "\nChon cach goi y: ";
+    cin >> chon;
+
+    switch (chon)
+    {
+    case 1:
+        BFS(g, ISBN);
+        break;
+
+    case 2:
+        DFS(g, ISBN);
+        break;
+
+    default:
+        cout << "\nLua chon khong hop le!\n";
+        break;
+    }
+}
+void hienMenuThongKe(DynamicArray& dsGiaoDich,
+    HashNodeptr hashTable[SIZE])
+{
+    int chon;
+
+    do
+    {
+        system("cls");
+
+        cout << "\n===== THONG KE THU VIEN =====\n";
+        cout << "1. Top 10 sach\n";
+        cout << "2. Top 10 doc gia\n";
+        cout << "0. Quay lai\n";
+        cout << "Chon: ";
+        cin >> chon;
+
+        switch (chon)
+        {
+        case 1:
+            top10Sach(dsGiaoDich);
+            system("pause");
+            break;
+
+        case 2:
+            top10DocGia(hashTable);
+            system("pause");
+            break;
+
+        case 0:
+            break;
         }
     } while (chon != 0);
 }

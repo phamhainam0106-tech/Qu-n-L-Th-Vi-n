@@ -63,6 +63,12 @@ int DynamicArray::getSize()
 {
     return size;
 }
+
+PhieuMuon& DynamicArray::getGiaoDich(int index)
+{
+    return data[index];
+}
+
 DynamicArray::~DynamicArray() 
 {
     delete[] data;
