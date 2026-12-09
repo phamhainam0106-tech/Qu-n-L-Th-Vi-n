@@ -1,5 +1,6 @@
 #pragma once
 #include"Sach.h"
+
 using namespace std;
 
 struct AVLNode {
@@ -17,7 +18,7 @@ AVLNodeptr taoAVLNode(Sach s);
 int height(AVLNodeptr root);
 int getBalance(AVLNodeptr root);
 AVLNodeptr themAVLNode(AVLNodeptr root,Sach s);
-AVLNodeptr xoaAVLNode(AVLNodeptr root, string mas);
+AVLNodeptr xoaAVLNode(AVLNodeptr root ,string mas);
 AVLNodeptr timAVLNode(AVLNodeptr root, string mas);
 AVLNodeptr xoayPhai(AVLNodeptr y);
 AVLNodeptr xoayTrai(AVLNodeptr x);

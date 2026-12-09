@@ -1,6 +1,7 @@
 #pragma once
 #include<iostream>
 #include<string>
+#include"../include/TrieNode.h"
 using namespace std;
 
 struct AVLNode;
@@ -18,8 +19,8 @@ struct Sach {
 };
 
 void nhapSach(Sach& s);
-bool themSach(AVLNodeptr& root,Sach s);
-bool xoaSach(AVLNodeptr& root, Sach s);
+bool themSach(AVLNodeptr& root,Sach& s);
+bool xoaSach(AVLNodeptr& root,TrieNodeptr& trieRoot,Sach s);
 bool suaSach(AVLNodeptr& root, Sach s);
 AVLNodeptr timSach(AVLNodeptr root, string mas);
 void xuatSach(Sach s);

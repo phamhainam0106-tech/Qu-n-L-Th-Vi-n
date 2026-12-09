@@ -5,10 +5,10 @@
 #include"../include/HashTable.h"
 #include"../include/Linklist.h"
 #include "../include/DynamicArray.h"
-
-void hienMenuqlySach(AVLNodeptr& root)
+#include"../include/TrieNode.h"
+void hienMenuqlySach(AVLNodeptr& root,TrieNodeptr& trieRoot)
 {
-    
+    vector<string> dsSach;
     Sach s;
     int chon;
     do
@@ -22,6 +22,7 @@ void hienMenuqlySach(AVLNodeptr& root)
         cout << "4. Tim kiem sach\n";
         cout << "5. Duyet thu vien\n";
         cout << "6. In danh muc sach\n";
+        cout << "7. Goi Y ten sach theo tien to\n";
         cout << "0. Quay lai menu chinh\n";
         cout << "==================================\n";
         cout << "Vui long chon chuc nang: ";
@@ -33,14 +34,16 @@ void hienMenuqlySach(AVLNodeptr& root)
         case 1:
             if (themSach(root, s) == true)
             {
+                themTrieNode(trieRoot,s.tenSach);
                 cout << "\nthem sach thanh cong\n";
             }
             else cout << "\nma sach da ton tai:\n";
             break;
 
         case 2:
-            if (xoaSach(root, s) == true)
+            if (xoaSach(root,trieRoot ,s) == true)
             {
+
                 cout << "\nXoa sach thanh cong:\n";
             }
             else cout << "\nSach khong ton tai:\n";
@@ -68,6 +71,14 @@ void hienMenuqlySach(AVLNodeptr& root)
         case 6:
             inDanhMuc(root);
             break;
+        case 7:
+            cout << "Nhap sach muon tim ";
+            cin >> s.tenSach;
+            dsSach = dsGoiY(trieRoot, s.tenSach);
+            for (int i = 0; i < dsSach.size(); i++)
+            {
+                cout << dsSach[i] << endl;
+            }
         case 0:
             cout << "Dang quay lai menu chinh...\n";
             break;

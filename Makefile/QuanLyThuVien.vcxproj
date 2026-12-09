@@ -29,6 +29,7 @@
     <ClInclude Include="..\include\Menu.h" />
     <ClInclude Include="..\include\phieumuon.h" />
     <ClInclude Include="..\include\Sach.h" />
+    <ClInclude Include="..\include\TrieNode.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\AVLNode.cpp" />
@@ -42,6 +43,7 @@
     <ClCompile Include="..\src\Menu.cpp" />
     <ClCompile Include="..\src\phieumuon.cpp" />
     <ClCompile Include="..\src\Sach.cpp" />
+    <ClCompile Include="..\src\TrieNode.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

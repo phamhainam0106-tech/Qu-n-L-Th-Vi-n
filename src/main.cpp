@@ -5,6 +5,7 @@
 #include "../include/FileIO.h"
 void main()
 {
+    TrieNodeptr Trieroot = createTrie();
 	AVLNodeptr AVLroot = NULL;
 	BSTNodeptr BSTroot = NULL;
     LinkNodeptr LinkNoderoot = NULL;
@@ -24,7 +25,7 @@ void main()
     system("pause");
 
     DynamicArray dsGiaoDich;
-
+    taoTrieTuAVL(AVLroot, Trieroot);
     int pso = 0;;
     int chon;
     do
@@ -44,7 +45,7 @@ void main()
         switch (chon)
         {
         case 1:
-            hienMenuqlySach(AVLroot);
+            hienMenuqlySach(AVLroot,Trieroot);
             break;
         case 2:
             hienMenuqlyDocGia(hashTable);

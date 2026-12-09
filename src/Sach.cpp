@@ -51,7 +51,7 @@ void nhapISBN(AVLNodeptr root, Sach& s)
 		}
 	}
 }
-bool themSach(AVLNodeptr& root, Sach s)
+bool themSach(AVLNodeptr& root, Sach& s)
 {
 	nhapISBN(root,s);
 	nhapSach(s);
@@ -62,13 +62,14 @@ bool themSach(AVLNodeptr& root, Sach s)
 	}     
 	return false;
 }
-bool xoaSach(AVLNodeptr& root, Sach s)
+bool xoaSach(AVLNodeptr& root,TrieNodeptr& trieRoot,Sach s)
 {
 	cout << "\nNhap ma sach muon xoa: ";
 	cin >> s.ISBN;
 	cin.ignore();
 	if (timAVLNode(root, s.ISBN) != NULL)
 	{
+		xoaTenSach(trieRoot, timAVLNode(root, s.ISBN)->data.tenSach);
 		root = xoaAVLNode(root, s.ISBN);
 		return true;
 	}
