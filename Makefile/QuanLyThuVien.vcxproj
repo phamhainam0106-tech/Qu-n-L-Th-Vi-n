@@ -46,6 +46,7 @@
     <ClCompile Include="..\src\Menu.cpp" />
     <ClCompile Include="..\src\phieumuon.cpp" />
     <ClCompile Include="..\src\Sach.cpp" />
+    <ClCompile Include="..\src\ThongKe.cpp" />
     <ClCompile Include="..\src\TrieNode.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
