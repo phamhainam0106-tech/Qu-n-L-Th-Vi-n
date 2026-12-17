@@ -349,27 +349,30 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr 
             LinkNodeptr node = timPhieuMuon(root, maPhieu);
             if (node == nullptr) {
                 cout << "Khong tim thay phieu muon.\n";
+                system("pause");
                 break;
             }
 
             PhieuMuon& pm = node->data;
             if (pm.daTra) {
                 cout << "Phieu nay da duoc tra roi.\n";
+                system("pause");
                 break;
             }
 
             HashNodeptr dg = timHNode(hashTable, pm.cmnd);
             if (dg == nullptr) {
                 cout << "Khong tim thay doc gia.\n";
+                system("pause");
                 break;
             }
 
             int soCuon = (int)pm.dsisbn.size();
             if (dg->data.dangMuon < soCuon) {
                 cout << "Du lieu doc gia bi loi.\n";
+                system("pause");
                 break;
             }
-
 
             bool hopLe = true;
             for (const string& isbn : pm.dsisbn) {
@@ -381,25 +384,39 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr 
             }
             if (!hopLe) {
                 cout << "Du lieu sach bi loi.\n";
+                system("pause");
                 break;
             }
 
-            // Cập nhật
-            for (const string& isbn : pm.dsisbn)
+            
+            for (const string& isbn : pm.dsisbn) {
                 congsoluongcon(avlroot, isbn);
+            }
             dg->data.dangMuon -= soCuon;
             pm.daTra = true;
             pm.ngayTra = time(nullptr);
 
+            
             if (pm.ngayTra > pm.ngayHenTra) {
-                int soNgayTre = (int)((pm.ngayTra - pm.ngayHenTra) / (60 * 60 * 24));
+                const long long MOT_NGAY = 60LL * 60 * 24;
+                int soNgayTre = (int)((pm.ngayTra - pm.ngayHenTra + MOT_NGAY - 1) / MOT_NGAY);
                 pm.tienPhat = soNgayTre * PHAT * soCuon;
                 cout << "Tra tre " << soNgayTre << " ngay, tien phat: " << pm.tienPhat << " VND\n";
             }
             else {
                 pm.tienPhat = 0;
             }
+
+            
+            PhieuMuon* gd = dsGiaoDich.timGiaoDich(pm.maPhieu);
+            if (gd != nullptr) {
+                gd->daTra = pm.daTra;
+                gd->ngayTra = pm.ngayTra;
+                gd->tienPhat = pm.tienPhat;
+            }
+
             cout << "Tra sach thanh cong!\n";
+            system("pause");
             break;
         }
         case 0:

@@ -2,14 +2,14 @@
 #include <iostream>
 using namespace std;
 
-DynamicArray ::DynamicArray ()
+DynamicArray::DynamicArray()
 {
     size = 0;
     capacity = 2;
     data = new PhieuMuon[capacity];
 }
 
-void DynamicArray::moRong() 
+void DynamicArray::moRong()
 {
     capacity *= 2;
 
@@ -23,7 +23,7 @@ void DynamicArray::moRong()
     data = temp;
 }
 
-void DynamicArray::themGiaoDich(PhieuMuon pm) 
+void DynamicArray::themGiaoDich(PhieuMuon pm)
 {
     if (size == capacity) {
         moRong();
@@ -59,7 +59,8 @@ void DynamicArray::hienThiGiaoDich()
         cout << "\n----------------------\n";
     }
 }
-int DynamicArray::getSize() 
+
+int DynamicArray::getSize()
 {
     return size;
 }
@@ -69,7 +70,17 @@ PhieuMuon& DynamicArray::getGiaoDich(int index)
     return data[index];
 }
 
-DynamicArray::~DynamicArray() 
+// THEM MOI: tim giao dich theo ma phieu, tra ve con tro de sua truc tiep
+PhieuMuon* DynamicArray::timGiaoDich(const string& maPhieu)
+{
+    for (int i = 0; i < size; i++) {
+        if (data[i].maPhieu == maPhieu)
+            return &data[i];
+    }
+    return nullptr;
+}
+
+DynamicArray::~DynamicArray()
 {
     delete[] data;
 }

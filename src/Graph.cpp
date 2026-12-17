@@ -59,7 +59,7 @@ void BFS(Graph& g, const string& ISBN) {
 	HangDoi[cuoi++] = batdau;
 	daCheck[batdau] = true;
 
-	cout << "\nGoi y sach (BFS): ";
+	cout << "\nGoi y sach (BFS): " << endl;
 	while (dau < cuoi) {
 		int u = HangDoi[dau++];
 		if (u != batdau) {
@@ -92,7 +92,7 @@ void DFS(Graph& g, const string& ISBN) {
 		return;
 	}
 	bool daCheck[MAX_sach] = { false };
-	cout << "\nGoi y sach (DFS): ";
+	cout << "\nGoi y sach (DFS): " << endl;
 
 	DFS_dequy(g, batdau, daCheck);
 	cout << endl;
