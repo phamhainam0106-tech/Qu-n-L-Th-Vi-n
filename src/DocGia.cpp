@@ -141,7 +141,7 @@ void xuatDocGia(DocGia dg)
     cout << "\nSDT:           " << dg.soDienThoai;
     cout << "\nDangMuon:      " << dg.dangMuon;
     cout << "\nTong luot muon:" << dg.tongLuotMuon;
-    cin.ignore();
+    
 }
 bool ktluotmuon(HashNodeptr hashTable[SIZE], string cmnd)
 {

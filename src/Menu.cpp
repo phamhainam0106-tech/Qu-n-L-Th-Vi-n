@@ -39,7 +39,7 @@ void hienMenuqlySach(AVLNodeptr& root, TrieNodeptr& trieRoot, Graph& g) {
                 themTrieNode(trieRoot,s.tenSach);
                 cout << "\nthem sach thanh cong\n";
             }
-            else cout << "\nma sach da ton tai:\n";
+            else cout << "\nma sach da ton tai hoac ng dung da huy them:\n";
             break;
 
         case 2:

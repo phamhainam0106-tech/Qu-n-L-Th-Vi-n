@@ -68,7 +68,12 @@ void xuatphieumuon(PhieuMuon pm)
 	cout << endl;
 	cout <<"Ngay muon:    " << ngay(pm.ngayMuon) << endl;
 	cout <<"Ngay hen tra: " << ngay(pm.ngayHenTra) << endl;
-	cout <<"Ngay tra:     " << ngay(pm.ngayTra) << endl;
+	if (pm.ngayTra != 0)
+	{
+		cout << "Ngay tra:     " << ngay(pm.ngayTra) << endl;
+	}
+	else
+		cout << "Ngay tra:     chua tra" << endl;
 	cout <<"Tien phat:    " << pm.tienPhat << endl;
 }
 void xuatdspm(LinkNodeptr root)

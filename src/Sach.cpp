@@ -23,9 +23,14 @@ void nhapISBN(AVLNodeptr root, Sach& s)
 	string isbn;
 	while (true)
 	{
-		cout << "\nNhap ma ISBN: ";
+		cout << "\nNhap ma ISBN(Nhap 0 de thoat): ";
 		getline(cin, isbn);
 
+		if (isbn == "0")
+		{
+			s.ISBN = "";
+			return;
+		}
 		bool hopLe = false;
 		for (int i = 0; i < isbn.length(); i++)
 		{
@@ -54,6 +59,9 @@ void nhapISBN(AVLNodeptr root, Sach& s)
 bool themSach(AVLNodeptr& root, Sach& s)
 {
 	nhapISBN(root,s);
+	if (s.ISBN.empty()) 
+		return false;
+
 	nhapSach(s);
 	if (timAVLNode(root, s.ISBN) == NULL)
 	{
