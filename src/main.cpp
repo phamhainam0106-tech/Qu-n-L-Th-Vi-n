@@ -6,14 +6,15 @@
 #include "../include/Graph.h"
 #include "../include/ThongKe.h"
 
+
 void main()
 {
     TrieNodeptr Trieroot = createTrie();
-	AVLNodeptr AVLroot = NULL;
-	BSTNodeptr BSTroot = NULL;
+    AVLNodeptr AVLroot = NULL;
+    BSTNodeptr BSTroot = NULL;
     LinkNodeptr LinkNoderoot = NULL;
-	HashNodeptr hashTable[SIZE] = { NULL };
-    
+    HashNodeptr hashTable[SIZE] = { NULL };
+
     if (docFileSach("data/Sach.txt", AVLroot))
         cout << "Doc file sach thanh cong!\n";
     else
@@ -21,7 +22,7 @@ void main()
 
     Graph g;
     taoGraph(AVLroot, g);
-    
+
 
     if (docFileDocGia("data/DocGia.txt", hashTable))
         cout << "Doc file doc gia thanh cong!\n";
@@ -31,7 +32,18 @@ void main()
 
     DynamicArray dsGiaoDich;
     taoTrieTuAVL(AVLroot, Trieroot);
-    int pso = 0;;
+    if (docFilePhieuMuon("data/PhieuMuon.txt", LinkNoderoot))
+        cout << "Doc file phieu muon thanh cong!\n";
+    else
+        cout << "Doc file phieu muon that bai!\n";
+
+    if (docFileGiaoDich("data/GiaoDich.txt", dsGiaoDich))
+        cout << "Doc file giao dich thanh cong!\n";
+    else
+        cout << "Doc file giao dich that bai!\n";
+    system("pause");
+
+    int pso = laySoPhieuLonNhat(dsGiaoDich);
     int chon;
     do
     {
@@ -73,6 +85,16 @@ void main()
             else
                 cout << "Ghi file doc gia OK\n";
 
+            if (!ghiFilePhieuMuon("data/PhieuMuon.txt", LinkNoderoot))
+                cout << "Ghi file phieu muon that bai!\n";
+            else
+                cout << "Ghi file phieu muon OK\n";
+
+            if (!ghiFileGiaoDich("data/GiaoDich.txt", dsGiaoDich))
+                cout << "Ghi file giao dich that bai!\n";
+            else
+                cout << "Ghi file giao dich OK\n";
+
             cout << "Cam On!\n";
             system("pause");
             break;
@@ -84,6 +106,6 @@ void main()
         }
 
     } while (chon != 0);
-	
+
 
 }
