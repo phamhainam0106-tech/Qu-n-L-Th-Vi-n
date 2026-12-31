@@ -75,12 +75,23 @@ bool xoaSach(AVLNodeptr& root,TrieNodeptr& trieRoot,Sach s)
 	cout << "\nNhap ma sach muon xoa: ";
 	cin >> s.ISBN;
 	cin.ignore();
-	if (timAVLNode(root, s.ISBN) != NULL)
+	AVLNodeptr sach = timAVLNode(root, s.ISBN);
+	if (sach != NULL)
 	{
-		xoaTenSach(trieRoot, timAVLNode(root, s.ISBN)->data.tenSach);
-		root = xoaAVLNode(root, s.ISBN);
-		return true;
+		if(sach->data.soLuong == sach->data.soLuongCon)
+		{
+			xoaTenSach(trieRoot, timAVLNode(root, s.ISBN)->data.tenSach);
+			root = xoaAVLNode(root, s.ISBN);
+			return true;
+		}
+		else {
+			cout << "\nSach van con nguoi dang muon";
+		}
 	}
+	else {
+		cout << "\nSach khong ton tai";
+	}
+
 	return false;
 }
 bool suaSach(AVLNodeptr& root, Sach s)

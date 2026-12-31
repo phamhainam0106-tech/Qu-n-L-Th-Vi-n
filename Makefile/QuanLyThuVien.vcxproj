@@ -32,6 +32,8 @@
     <ClInclude Include="..\include\Sach.h" />
     <ClInclude Include="..\include\ThongKe.h" />
     <ClInclude Include="..\include\TrieNode.h" />
+    <ClInclude Include="..\tests\BST_AVL test.h" />
+    <ClInclude Include="..\tests\test_hash_trie.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\AVLNode.cpp" />
@@ -42,12 +44,19 @@
     <ClCompile Include="..\src\Graph.cpp" />
     <ClCompile Include="..\src\HashTable.cpp" />
     <ClCompile Include="..\src\Linklist.cpp" />
-    <ClCompile Include="..\src\main.cpp" />
+    <ClCompile Include="..\src\main.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\src\Menu.cpp" />
     <ClCompile Include="..\src\phieumuon.cpp" />
     <ClCompile Include="..\src\Sach.cpp" />
     <ClCompile Include="..\src\ThongKe.cpp" />
     <ClCompile Include="..\src\TrieNode.cpp" />
+    <ClCompile Include="..\tests\BST_AVL test.cpp" />
+    <ClCompile Include="..\tests\test.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\tests\test_hash_trie.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

@@ -54,6 +54,12 @@
     <ClInclude Include="..\include\ThongKe.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\tests\test_hash_trie.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\tests\BST_AVL test.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\Sach.cpp">
@@ -96,6 +102,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\src\ThongKe.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\tests\test_hash_trie.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\tests\test.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\tests\BST_AVL test.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

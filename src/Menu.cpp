@@ -48,7 +48,7 @@ void hienMenuqlySach(AVLNodeptr& root, TrieNodeptr& trieRoot, Graph& g) {
 
                 cout << "\nXoa sach thanh cong:\n";
             }
-            else cout << "\nSach khong ton tai:\n";
+            else cout << "\nXoa sach khong thanh cong\n";
             break;
 
         case 3:
@@ -424,6 +424,7 @@ void quanLyPhieuMuon(LinkNodeptr& root, HashNodeptr hashTable[SIZE], AVLNodeptr 
         default:
             cout << "Lua chon khong hop le!\n";
             system("pause");
+            break;
         }
     } while (chon != 0);
 
