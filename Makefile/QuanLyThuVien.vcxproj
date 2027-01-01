@@ -36,6 +36,7 @@
     <ClInclude Include="..\tests\test_hash_trie.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\include\Data.h" />
     <ClCompile Include="..\src\AVLNode.cpp" />
     <ClCompile Include="..\src\BSTNode.cpp" />
     <ClCompile Include="..\src\DocGia.cpp" />

@@ -7,6 +7,7 @@
 #include "../include/ThongKe.h"
 
 
+
 void main()
 {
     TrieNodeptr Trieroot = createTrie();
@@ -14,6 +15,8 @@ void main()
     BSTNodeptr BSTroot = NULL;
     LinkNodeptr LinkNoderoot = NULL;
     HashNodeptr hashTable[SIZE] = { NULL };
+
+    
 
     if (docFileSach("data/Sach.txt", AVLroot))
         cout << "Doc file sach thanh cong!\n";
