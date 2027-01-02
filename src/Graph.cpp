@@ -63,7 +63,7 @@ void BFS(Graph& g, const string& ISBN) {
 	while (dau < cuoi) {
 		int u = HangDoi[dau++];
 		if (u != batdau) {
-			cout << g.dsSach[u].tenSach << " ";
+			cout << g.dsSach[u].tenSach << endl;
 		}
 		for (int i = 0;i < g.soKe[u];i++) {
 			int v = g.dsKe[u][i];
@@ -77,7 +77,7 @@ void BFS(Graph& g, const string& ISBN) {
 }
 void DFS_dequy(Graph& g, int u, bool daCheck[]) {
 	daCheck[u] = true;
-		cout << g.dsSach[u].tenSach << " ";
+		cout << g.dsSach[u].tenSach << endl;
 	for (int i = 0;i < g.soKe[u];i++) {
 		int v = g.dsKe[u][i];
 		if (daCheck[v] == false ) {
