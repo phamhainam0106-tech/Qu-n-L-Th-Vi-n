@@ -253,3 +253,4 @@ Kết quả kiểm thử và đánh giá hiệu năng được trình bày chi t
 
 Thông qua quá trình thực hiện, nhóm có cơ hội tìm hiểu, triển khai và đánh giá các cấu trúc dữ liệu khác nhau, từ đó nâng cao khả năng lập trình C++ và giải quyết các bài toán quản lý dữ liệu.
 
+video demo:https://drive.google.com/file/d/1hkAsguKLlW7wCJmI9rn0_AEFxpxjkpzV/view?usp=drive_link
