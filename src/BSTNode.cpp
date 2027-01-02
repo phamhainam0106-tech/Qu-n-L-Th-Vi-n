@@ -54,9 +54,9 @@ void duyetBST(BSTNodeptr root)
     duyetBST(root->left);
 
     cout << left
-        << setw(12) << root->data.ISBN
-        << setw(25) << root->data.tenSach
-        << setw(20) << root->data.tacGia
+        << setw(15) << root->data.ISBN
+        << setw(32) << root->data.tenSach
+        << setw(26) << root->data.tacGia
         << setw(20) << root->data.theLoai << endl;
 
     duyetBST(root->right);
@@ -87,9 +87,9 @@ void inDanhMuc(AVLNodeptr rootAVL)
 
     cout << "\n========== DANH MUC SACH ==========\n";
     cout << left
-        << setw(12) << "ISBN"
-        << setw(25) << "TEN SACH"
-        << setw(20) << "TAC GIA"
+        << setw(15) << "ISBN"
+        << setw(32) << "TEN SACH"
+        << setw(26) << "TAC GIA"
         << setw(20) << "THE LOAI" << endl;
 
     duyetBST(bst);
